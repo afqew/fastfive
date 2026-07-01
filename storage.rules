@@ -1,0 +1,31 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{userId}/application_files/{allPaths=**} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId && request.resource.size < 30 * 1024 * 1024;
+      allow update, delete: if false;
+    }
+
+    match /users/{userId}/resume_files/{allPaths=**} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId && request.resource.size < 30 * 1024 * 1024;
+      allow update, delete: if false;
+    }
+
+    match /users/{userId}/page_snapshots/{allPaths=**} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    match /application_files/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow create, update, delete: if false;
+    }
+
+    match /page_snapshots/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}

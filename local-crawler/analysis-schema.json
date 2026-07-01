@@ -1,0 +1,153 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "fitSummary",
+    "briefing",
+    "job",
+    "company",
+    "match",
+    "strategy",
+    "evidence",
+    "unknowns",
+    "followUpChecks",
+    "risks"
+  ],
+  "properties": {
+    "status": { "type": "string", "enum": ["ready"] },
+    "fitSummary": { "type": "string" },
+    "briefing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "companyPriorities",
+        "roleMission",
+        "whatTheyWant",
+        "userFocusAreas",
+        "applicationPositioning",
+        "compensationNotes"
+      ],
+      "properties": {
+        "companyPriorities": { "type": "array", "items": { "type": "string" } },
+        "roleMission": { "type": "string" },
+        "whatTheyWant": { "type": "array", "items": { "type": "string" } },
+        "userFocusAreas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "whyItMatters", "howToShow"],
+            "properties": {
+              "title": { "type": "string" },
+              "whyItMatters": { "type": "string" },
+              "howToShow": { "type": "string" }
+            }
+          }
+        },
+        "applicationPositioning": { "type": "string" },
+        "compensationNotes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "requirements", "hiddenRequirements", "internshipFit", "claimTypes"],
+      "properties": {
+        "summary": { "type": "string" },
+        "requirements": { "type": "array", "items": { "type": "string" } },
+        "hiddenRequirements": { "type": "array", "items": { "type": "string" } },
+        "internshipFit": { "type": "string" },
+        "claimTypes": { "type": "array", "items": { "type": "string", "enum": ["verified", "user_provided", "inferred", "unknown"] } }
+      }
+    },
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "business", "recentIssues", "cultureChecks", "unknowns"],
+      "properties": {
+        "summary": { "type": "string" },
+        "business": { "type": "array", "items": { "type": "string" } },
+        "recentIssues": { "type": "array", "items": { "type": "string" } },
+        "cultureChecks": { "type": "array", "items": { "type": "string" } },
+        "unknowns": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scores", "matchedExperiences", "gaps", "whyGoodForUser"],
+      "properties": {
+        "scores": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["roleFit", "companyFit", "applicationChance", "growth", "risk"],
+          "properties": {
+            "roleFit": { "type": "number" },
+            "companyFit": { "type": "number" },
+            "applicationChance": { "type": "number" },
+            "growth": { "type": "number" },
+            "risk": { "type": "number" }
+          }
+        },
+        "matchedExperiences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["experienceTitle", "why", "evidenceType", "suggestedUse"],
+            "properties": {
+              "experienceTitle": { "type": "string" },
+              "why": { "type": "string" },
+              "evidenceType": { "type": "string", "enum": ["verified", "user_provided", "inferred", "unknown"] },
+              "suggestedUse": { "type": "string" }
+            }
+          }
+        },
+        "gaps": { "type": "array", "items": { "type": "string" } },
+        "whyGoodForUser": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resumeHighlights", "coverLetterAngles", "interviewPrep", "beforeApplyChecklist"],
+      "properties": {
+        "resumeHighlights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "reason", "suggestedWording", "evidenceType"],
+            "properties": {
+              "title": { "type": "string" },
+              "reason": { "type": "string" },
+              "suggestedWording": { "type": "string" },
+              "evidenceType": { "type": "string", "enum": ["verified", "user_provided", "inferred", "unknown"] }
+            }
+          }
+        },
+        "coverLetterAngles": { "type": "array", "items": { "type": "string" } },
+        "interviewPrep": { "type": "array", "items": { "type": "string" } },
+        "beforeApplyChecklist": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "sourceType", "quoteOrFact", "url"],
+        "properties": {
+          "label": { "type": "string" },
+          "sourceType": { "type": "string", "enum": ["job_posting", "resume_master", "official_site", "news", "dart", "review_site", "unknown"] },
+          "quoteOrFact": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    },
+    "unknowns": { "type": "array", "items": { "type": "string" } },
+    "followUpChecks": { "type": "array", "items": { "type": "string" } },
+    "risks": { "type": "array", "items": { "type": "string" } }
+  }
+}
